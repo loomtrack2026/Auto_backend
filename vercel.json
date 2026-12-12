@@ -6,6 +6,7 @@
     }
   },
   "rewrites": [
+    { "source": "/", "destination": "/api/healthz" },
     { "source": "/(.*)", "destination": "/api/$1" }
   ]
 }
