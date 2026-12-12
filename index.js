@@ -6,12 +6,13 @@ import { pathToFileURL } from 'node:url';
 dotenv.config({ path: path.resolve('.env'), quiet: true });
 
 // Node's SRV resolver uses the DNS servers configured here, not dns.lookup().
-// Override with a comma-separated DAK_DNS_SERVERS value when needed.
-const dnsServers = (process.env.DAK_DNS_SERVERS || '8.8.8.8,8.8.4.4')
+// Preserve the platform resolver by default (especially on serverless hosts).
+// Override with a comma-separated DAK_DNS_SERVERS value only when needed.
+const dnsServers = (process.env.DAK_DNS_SERVERS || '')
   .split(',')
   .map((server) => server.trim())
   .filter(Boolean);
-dns.setServers(dnsServers);
+if (dnsServers.length > 0) dns.setServers(dnsServers);
 
 let app;
 
